@@ -80,7 +80,7 @@ public class HeartCircleRender {
             // 已经处于动画中
             float nowDelta = time - this.State.animationStartTime;
 
-            if (nowDelta >= appearDuration && nowDelta < appearDuration + rotateDuration) {
+            if (nowDelta >= appearDuration && nowDelta < this.State.rotateEndTime - this.State.animationStartTime) {
                 // 只在旋转阶段刷新
                 this.State.rotateEndTime = time + rotateDuration;
             }
