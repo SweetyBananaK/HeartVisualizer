@@ -3,6 +3,7 @@
   "category.heartvisualizer.general": "通用",
   "label.heartvisualizer.general": "通用",
   "option.heartvisualizer.isactive": "是否启用心视化",
+  "option.heartvisualizer.isplayerself": "自身是否显示",
   "option.heartvisualizer.displaytype": "显示类型",
   "option.heartvisualizer.displaytype.heart_circle": "心环",
   "option.heartvisualizer.displaytype.heart_bar": "心条",

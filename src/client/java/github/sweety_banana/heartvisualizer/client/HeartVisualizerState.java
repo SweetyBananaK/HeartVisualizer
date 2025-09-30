@@ -12,6 +12,7 @@ public class HeartVisualizerState {
     public float lastHitTime = 0;
     public float animationStartTime = 0;
     public float rotateEndTime = 0;
+    public float currentQuantityScale = 0.0f;
     public boolean active = false;
     public boolean flashing = false;
     public float scale = 0;
@@ -68,6 +69,6 @@ public class HeartVisualizerState {
         APPEAR,
         DISAPPEAR,
         ROTATE,
-        DEACTIVATE;
+        DEACTIVATE
     }
 }

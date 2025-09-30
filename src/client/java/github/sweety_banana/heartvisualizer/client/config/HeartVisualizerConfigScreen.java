@@ -59,6 +59,13 @@ public class HeartVisualizerConfigScreen extends Screen{
         );
 
         general.addEntry(
+                entryBuilder.startBooleanToggle(Text.translatable("option.heartvisualizer.isplayerself"), HeartVisualizerConfig.INSTANCE.isPlayerSelf)
+                        .setDefaultValue(true)
+                        .setSaveConsumer(val -> HeartVisualizerConfig.INSTANCE.isPlayerSelf = val)
+                        .build()
+        );
+
+        general.addEntry(
                 entryBuilder.startBooleanToggle(Text.translatable("option.heartvisualizer.showthrough"), HeartVisualizerConfig.INSTANCE.isThrough)
                         .setDefaultValue(false)
                         .setTooltip(Text.translatable("tooltip.heartvisualizer.showthrough"))

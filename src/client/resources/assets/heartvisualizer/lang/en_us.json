@@ -3,6 +3,7 @@
   "category.heartvisualizer.general": "General",
   "label.heartvisualizer.general": "General",
   "option.heartvisualizer.isactive": "Heart Visualizer Active",
+  "option.heartvisualizer.isplayerself": "Show hearts on self",
   "option.heartvisualizer.displaytype": "Display Type",
   "option.heartvisualizer.displaytype.heart_circle": "Heart Circle",
   "option.heartvisualizer.displaytype.heart_bar": "Heart On Head",

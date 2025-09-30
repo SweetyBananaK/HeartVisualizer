@@ -67,6 +67,7 @@ public class HeartCircleRender {
             this.State.rotateEndTime = time + appearDuration + rotateDuration;
             this.State.flashing = true;
             this.State.active = active;
+            this.State.currentQuantityScale = 1.0f;
             for (int heart = 0; heart < this.State.hearts.size(); heart++) {
                 HeartVisualizerState.HeartInstance Heart = this.State.hearts.get(heart);
                 Heart.currentAngle = 0;
@@ -188,6 +189,10 @@ public class HeartCircleRender {
         String final_type;
         float opacity;
         int heartTotal = this.State.getValidHearts();
+        float baseScale = 0.05f;
+        float minScale = 0.6f;
+        float maxScale = 1.8f;
+        int baseCount = 10;
 
         for (int heart = 0; heart < heartTotal; heart++) {
             HeartVisualizerState.HeartInstance currentHeart = this.State.hearts.get(heart);
@@ -218,18 +223,14 @@ public class HeartCircleRender {
             matrixStack.push();
             matrixStack.translate(x, livingEntityRenderState.height*0.7f, z); // y=实体高度+偏移
             matrixStack.multiply(dispatcher.getRotation()); // 始终朝向摄像机
-            float baseScale = 0.05f;
-            float minScale = 0.6f;
-            float maxScale = 2.0f;
-            int baseCount = 10;
 
-            float quantityScale = MathHelper.clamp(
+            float targetQuantityScale = MathHelper.clamp(
                     maxScale - (heartTotal - 1) * (maxScale - minScale) / (baseCount - 1),
                     minScale,
                     maxScale
             );
-            System.out.println(quantityScale);
-            float scale = baseScale * this.State.scale * quantityScale;
+            this.State.currentQuantityScale += (targetQuantityScale - this.State.currentQuantityScale) * 0.001f;
+            float scale = baseScale * this.State.scale * this.State.currentQuantityScale;
             opacity = 1F;
             if (HeartVisualizerConfig.INSTANCE.heartCircle.isFlashing && this.State.flashing && heartTotal < 10){
                 float frequency = 4.0f; // 每秒 4 次完整闪烁

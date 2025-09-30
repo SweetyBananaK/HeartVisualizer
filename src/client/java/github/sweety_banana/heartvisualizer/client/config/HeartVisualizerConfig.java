@@ -18,7 +18,7 @@ public class HeartVisualizerConfig implements ConfigData {
 
     public static void init() {
         INSTANCE = AutoConfig.getConfigHolder(HeartVisualizerConfig.class).getConfig();
-        //INSTANCE.validate();
+        INSTANCE.validate();
     }
 
     public void validate() {
@@ -35,6 +35,7 @@ public class HeartVisualizerConfig implements ConfigData {
 
     public boolean isActive = true;
     public HeartDisplayType displayType = HeartDisplayType.HEART_CIRCLE;
+    public boolean isPlayerSelf = true;
     public boolean isThrough = false;
     public float heartSize = 9F;
 

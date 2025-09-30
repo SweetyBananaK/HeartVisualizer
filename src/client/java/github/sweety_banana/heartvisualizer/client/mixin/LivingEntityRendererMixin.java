@@ -52,10 +52,10 @@ public abstract class LivingEntityRendererMixin<T extends LivingEntity, S extend
 //        if (!HealthbarClient.toggled || mainLivingEntityThing == client.player) {
 //            return;
 //        }
-//        if (mainLivingEntityThing != client.player) {
-//            return;
-//        }
         if (!HeartVisualizerConfig.INSTANCE.isActive){
+            return;
+        }
+        if (!HeartVisualizerConfig.INSTANCE.isPlayerSelf && mainLivingEntityThing == client.player) {
             return;
         }
         double d = livingEntityRenderState.squaredDistanceToCamera;
