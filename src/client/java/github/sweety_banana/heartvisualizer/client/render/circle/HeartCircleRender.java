@@ -26,7 +26,7 @@ public class HeartCircleRender {
     private static float appearDuration = HeartVisualizerConfig.INSTANCE.heartCircle.appearDuration / 50f;
     private static float disappearDuration = HeartVisualizerConfig.INSTANCE.heartCircle.disappearDuration / 50f;
     private static float flashingDuration = HeartVisualizerConfig.INSTANCE.heartCircle.flashingDuration / 50f;
-    private static int wise = 0;
+    private static int wise = 1;
 
     public HeartCircleRender(HeartVisualizerState State){
         this.State = State;
@@ -119,10 +119,10 @@ public class HeartCircleRender {
                 heart.currentAngle += (heart.targetAngle - heart.currentAngle) * 0.03;
             } else {
                 if (this.State.currentPhase == HeartVisualizerState.AnimationPhase.APPEAR || this.State.currentPhase == HeartVisualizerState.AnimationPhase.ROTATE){
-                    heart.currentAngle += (heart.targetAngle - heart.currentAngle) / appearDuration;
+                    heart.currentAngle += (heart.targetAngle - heart.currentAngle) * 0.03;
                 }
                 else if (this.State.currentPhase == HeartVisualizerState.AnimationPhase.DISAPPEAR){
-                    heart.currentAngle += (heart.targetAngle - heart.currentAngle) / disappearDuration;
+                    heart.currentAngle += (heart.targetAngle - heart.currentAngle) * 0.03;
                 }
             }
 
